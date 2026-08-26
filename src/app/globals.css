@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────
+   Base
+   ───────────────────────────────────────────── */
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #070b11;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  background:
+    radial-gradient(
+      circle at 72% 5%,
+      rgba(6, 182, 212, 0.07),
+      transparent 30rem
+    ),
+    radial-gradient(
+      circle at 15% 65%,
+      rgba(6, 182, 212, 0.035),
+      transparent 28rem
+    ),
+    #070b11;
+
+  color: #e5e7eb;
+
+  font-family: var(--font-geist-sans), sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ─────────────────────────────────────────────
+   Selection
+   ───────────────────────────────────────────── */
+
+::selection {
+  background: rgba(6, 182, 212, 0.25);
+  color: #ffffff;
+}
+
+/* ─────────────────────────────────────────────
+   Scrollbar
+   ───────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070b11;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #06b6d4;
+}
+
+/* ─────────────────────────────────────────────
+   Links
+   ───────────────────────────────────────────── */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ─────────────────────────────────────────────
+   Images
+   ───────────────────────────────────────────── */
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ─────────────────────────────────────────────
+   Focus
+   ───────────────────────────────────────────── */
+
+:focus-visible {
+  outline: 2px solid #06b6d4;
+  outline-offset: 3px;
+}
+
+/* ─────────────────────────────────────────────
+   Utility Classes
+   ───────────────────────────────────────────── */
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .border-subtle {
+    border-color: rgba(148, 163, 184, 0.08);
+  }
+
+  /* ─────────────────────────────────────────
+     Glass
+     ───────────────────────────────────────── */
+
+  .glass {
+    background: rgba(17, 24, 39, 0.78);
+
+    border: 1px solid rgba(30, 41, 59, 0.8);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .glass-cyan {
+    background: rgba(17, 24, 39, 0.72);
+
+    border: 1px solid rgba(6, 182, 212, 0.14);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  /* ─────────────────────────────────────────
+     Cyan Glow
+     ───────────────────────────────────────── */
+
+  .cyan-glow {
+    box-shadow: 0 0 40px rgba(6, 182, 212, 0.08);
+  }
+
+  .cyan-glow-strong {
+    box-shadow: 0 0 60px rgba(6, 182, 212, 0.14);
+  }
+
+  /* ─────────────────────────────────────────
+     Amber Glow
+     ───────────────────────────────────────── */
+
+  .amber-glow {
+    box-shadow: 0 0 40px rgba(248, 191, 36, 0.08);
+  }
+
+  /* ─────────────────────────────────────────
+     Ambient Background
+     ───────────────────────────────────────── */
+
+  .cyan-ambient {
+    background: radial-gradient(
+      circle at 70% 10%,
+      rgba(6, 182, 212, 0.08),
+      transparent 32rem
+    );
+  }
+
+  /* ─────────────────────────────────────────
+     Grid Background
+     ───────────────────────────────────────── */
+
+  .grid-background {
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.018) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.018) 1px, transparent 1px);
+
+    background-size: 40px 40px;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   Reduced Motion
+   ───────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
