@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {
   BriefcaseBusiness,
   BrainCircuit,
@@ -79,20 +80,12 @@ export function Sidebar() {
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
 
         if (visibleSections.length > 0) {
-          const id = visibleSections[0].target.id;
-
-          setActiveSection(id);
+          setActiveSection(visibleSections[0].target.id);
         }
       },
       {
         root: null,
-
-        /*
-         * The section becomes active when it enters
-         * the central area of the viewport.
-         */
         rootMargin: "-20% 0px -60% 0px",
-
         threshold: 0,
       },
     );
@@ -120,47 +113,253 @@ export function Sidebar() {
   return (
     <>
       {/* ─────────────────────────────────────────
-          Mobile Menu Button
+          Top Navigation
          ───────────────────────────────────────── */}
 
-      <button
-        type="button"
-        onClick={() => setIsOpen(true)}
-        aria-label="Open navigation"
+      <header
         className="
           fixed
-          left-4
-          top-4
-          z-40
+          inset-x-0
+          top-0
+          z-50
 
-          flex
-          h-10
-          w-10
-          items-center
-          justify-center
-
-          rounded-xl
-
-          border
+          border-b
           border-lab-border
 
-          bg-lab-panel/90
+          bg-[#070B11]/85
 
-          text-zinc-400
-
-          backdrop-blur-lg
-
-          transition-all
-
-          hover:border-lab-cyan/30
-          hover:bg-lab-cyan/[0.04]
-          hover:text-lab-cyan
-
-          lg:hidden
+          backdrop-blur-xl
         "
       >
-        <Menu size={19} strokeWidth={1.8} />
-      </button>
+        <div
+          className="
+            mx-auto
+            flex
+            h-16
+            w-full
+            max-w-[1400px]
+            items-center
+            justify-between
+            px-5
+            sm:px-8
+            lg:px-10
+          "
+        >
+          {/* ─────────────────────────────────────
+              Brand
+             ───────────────────────────────────── */}
+
+          <a
+            href="#about"
+            onClick={() => handleNavigation("#about")}
+            className="
+              flex
+              shrink-0
+              items-center
+              gap-3
+              rounded-lg
+              outline-none
+            "
+          >
+            {/* VP Logo */}
+
+            <div
+              className="
+                relative
+                h-9
+                w-9
+                shrink-0
+                overflow-hidden
+                rounded-lg
+                border
+                border-lab-cyan/20
+                bg-lab-cyan/[0.07]
+                shadow-[0_0_20px_rgba(34,211,238,0.06)]
+              "
+            >
+              <Image
+                src="/icon.png"
+                alt="Vishiv Panchal"
+                fill
+                sizes="36px"
+                className="object-cover"
+                priority
+              />
+            </div>
+
+            {/* Name */}
+
+            <div className="hidden sm:block">
+              <p
+                className="
+                  text-sm
+                  font-semibold
+                  tracking-tight
+                  text-zinc-100
+                "
+              >
+                Vishiv Panchal
+              </p>
+
+              <p
+                className="
+                  mt-0.5
+                  text-[10px]
+                  text-zinc-600
+                "
+              >
+                Software Engineer
+              </p>
+            </div>
+          </a>
+
+          {/* ─────────────────────────────────────
+              Desktop Navigation
+             ───────────────────────────────────── */}
+
+          <nav aria-label="Main navigation" className="hidden lg:block">
+            <div className="flex items-center gap-1">
+              {navigation.map(({ label, href, icon: Icon }) => {
+                const sectionId = href.replace("#", "");
+
+                const isActive = activeSection === sectionId;
+
+                return (
+                  <a
+                    key={label}
+                    href={href}
+                    onClick={() => handleNavigation(href)}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`
+                        group
+                        relative
+                        flex
+                        items-center
+                        gap-2
+                        rounded-lg
+                        px-3
+                        py-2
+                        text-xs
+                        transition-all
+                        duration-200
+
+                        ${
+                          isActive
+                            ? `
+                              bg-lab-cyan/[0.07]
+                              text-zinc-100
+                            `
+                            : `
+                              text-zinc-500
+                              hover:bg-lab-cyan/[0.045]
+                              hover:text-zinc-100
+                            `
+                        }
+                      `}
+                  >
+                    {/* Active Indicator */}
+
+                    <span
+                      className={`
+                          absolute
+                          bottom-0
+                          left-1/2
+                          h-[2px]
+                          w-4
+                          -translate-x-1/2
+                          rounded-full
+                          bg-lab-cyan
+                          transition-all
+                          duration-200
+
+                          ${
+                            isActive
+                              ? "opacity-100"
+                              : "opacity-0 group-hover:opacity-100"
+                          }
+                        `}
+                    />
+
+                    <Icon
+                      size={14}
+                      strokeWidth={isActive ? 1.9 : 1.7}
+                      className={`
+                          transition-colors
+
+                          ${
+                            isActive
+                              ? "text-lab-cyan"
+                              : "text-zinc-600 group-hover:text-lab-cyan"
+                          }
+                        `}
+                    />
+
+                    <span className={isActive ? "font-medium" : ""}>
+                      {label}
+                    </span>
+                  </a>
+                );
+              })}
+            </div>
+          </nav>
+
+          {/* ─────────────────────────────────────
+              Availability
+             ───────────────────────────────────── */}
+
+          <div className="hidden items-center gap-2 xl:flex">
+            <span
+              className="
+                h-1.5
+                w-1.5
+                rounded-full
+                bg-lab-success
+                shadow-[0_0_8px_rgba(34,197,94,0.45)]
+              "
+            />
+
+            <span
+              className="
+                text-[10px]
+                uppercase
+                tracking-[0.12em]
+                text-zinc-600
+              "
+            >
+              Available
+            </span>
+          </div>
+
+          {/* ─────────────────────────────────────
+              Mobile Menu Button
+             ───────────────────────────────────── */}
+
+          <button
+            type="button"
+            onClick={() => setIsOpen(true)}
+            aria-label="Open navigation"
+            className="
+              flex
+              h-9
+              w-9
+              items-center
+              justify-center
+              rounded-lg
+              border
+              border-lab-border
+              bg-lab-panel/80
+              text-zinc-400
+              transition-all
+              hover:border-lab-cyan/30
+              hover:bg-lab-cyan/[0.04]
+              hover:text-lab-cyan
+              lg:hidden
+            "
+          >
+            <Menu size={18} strokeWidth={1.8} />
+          </button>
+        </div>
+      </header>
 
       {/* ─────────────────────────────────────────
           Mobile Overlay
@@ -174,38 +373,36 @@ export function Sidebar() {
           className="
             fixed
             inset-0
-            z-40
-
+            z-50
             bg-black/60
-
             backdrop-blur-[2px]
-
             lg:hidden
           "
         />
       )}
 
       {/* ─────────────────────────────────────────
-          Sidebar
+          Mobile Navigation
          ───────────────────────────────────────── */}
 
       <aside
         className={`
-          ${isOpen ? "translate-x-0" : "-translate-x-full"}
+          ${isOpen ? "translate-x-0" : "translate-x-full"}
 
           fixed
-          inset-y-0
-          left-0
-          z-50
+          right-0
+          top-0
+          z-[60]
 
           flex
-          w-[270px]
+          h-full
+          w-[280px]
           flex-col
 
-          border-r
+          border-l
           border-lab-border
 
-          bg-[#070B11]/95
+          bg-[#070B11]/98
 
           p-6
 
@@ -214,12 +411,10 @@ export function Sidebar() {
           transition-transform
           duration-300
 
-          lg:translate-x-0
+          lg:hidden
         `}
       >
-        {/* ─────────────────────────────────────
-            Close Button
-           ───────────────────────────────────── */}
+        {/* Close Button */}
 
         <button
           type="button"
@@ -229,64 +424,51 @@ export function Sidebar() {
             absolute
             right-4
             top-4
-
             flex
             h-8
             w-8
             items-center
             justify-center
-
             rounded-lg
-
             text-zinc-600
-
             transition
-
             hover:bg-lab-cyan/[0.04]
             hover:text-lab-cyan
-
-            lg:hidden
           "
         >
           <X size={18} />
         </button>
 
         {/* ─────────────────────────────────────
-            Profile
+            Mobile Brand
            ───────────────────────────────────── */}
 
-        <div className="mb-12">
-          {/* Logo */}
+        <div className="mb-10 mt-2">
+          {/* VP Logo */}
 
           <div
             className="
+              relative
               mb-4
-
-              flex
               h-11
               w-11
-              items-center
-              justify-center
-
+              overflow-hidden
               rounded-xl
-
               border
               border-lab-cyan/20
-
               bg-lab-cyan/[0.07]
-
-              text-sm
-              font-semibold
-
-              text-lab-cyan
-
-              shadow-[0_0_20px_rgba(34,211,238,0.06)]
             "
           >
-            VP
+            <Image
+              src="/icon.png"
+              alt="Vishiv Panchal"
+              fill
+              sizes="44px"
+              className="object-cover"
+            />
           </div>
 
-          <h1
+          <h2
             className="
               text-[16px]
               font-semibold
@@ -295,7 +477,7 @@ export function Sidebar() {
             "
           >
             Vishiv Panchal
-          </h1>
+          </h2>
 
           <p
             className="
@@ -309,20 +491,18 @@ export function Sidebar() {
         </div>
 
         {/* ─────────────────────────────────────
-            Navigation
+            Mobile Navigation
            ───────────────────────────────────── */}
 
-        <nav aria-label="Main navigation">
+        <nav aria-label="Mobile navigation">
           <p
             className="
               mb-3
               px-3
-
               text-[10px]
               font-medium
               uppercase
               tracking-[0.2em]
-
               text-zinc-700
             "
           >
@@ -344,18 +524,13 @@ export function Sidebar() {
                   className={`
                       group
                       relative
-
                       flex
                       items-center
                       gap-3
-
                       rounded-xl
-
                       px-3
-                      py-2.5
-
+                      py-3
                       text-[13px]
-
                       transition-all
                       duration-200
 
@@ -379,16 +554,10 @@ export function Sidebar() {
                     className={`
                         absolute
                         left-0
-
                         h-5
                         w-[2px]
-
                         rounded-full
-
                         bg-lab-cyan
-
-                        transition-all
-                        duration-200
 
                         ${
                           isActive
@@ -398,15 +567,10 @@ export function Sidebar() {
                       `}
                   />
 
-                  {/* Icon */}
-
                   <Icon
                     size={16}
                     strokeWidth={isActive ? 1.9 : 1.7}
                     className={`
-                        transition-colors
-                        duration-200
-
                         ${
                           isActive
                             ? "text-lab-cyan"
@@ -415,11 +579,7 @@ export function Sidebar() {
                       `}
                   />
 
-                  {/* Label */}
-
                   <span className={isActive ? "font-medium" : ""}>{label}</span>
-
-                  {/* Active Dot */}
 
                   {isActive && (
                     <span
@@ -440,7 +600,7 @@ export function Sidebar() {
         </nav>
 
         {/* ─────────────────────────────────────
-            Bottom
+            Mobile Bottom
            ───────────────────────────────────── */}
 
         <div className="mt-auto">
@@ -461,7 +621,6 @@ export function Sidebar() {
             "
           >
             <p>Delhi, India</p>
-
             <p>Open to opportunities</p>
           </div>
 
@@ -473,9 +632,7 @@ export function Sidebar() {
                 h-1.5
                 w-1.5
                 rounded-full
-
                 bg-lab-success
-
                 shadow-[0_0_8px_rgba(34,197,94,0.45)]
               "
             />
@@ -492,14 +649,13 @@ export function Sidebar() {
             </span>
           </div>
 
-          {/* Small Amber Accent */}
+          {/* Amber Accent */}
 
           <div
             className="
               mt-5
               h-px
               w-8
-
               bg-gradient-to-r
               from-lab-amber/60
               to-transparent
